@@ -1,0 +1,76 @@
+ScreenManager:
+    LoginScreen:
+    MainScreen:
+
+<LoginScreen>:
+    name: "login"
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        Label:
+            text: "Iniciar sesión o registrar"
+            font_size: 24
+
+        TextInput:
+            id: username_input
+            hint_text: "Usuario"
+
+        TextInput:
+            id: password_input
+            hint_text: "Contraseña"
+            password: True
+
+        Button:
+            text: "Iniciar sesión"
+            on_press: app.iniciar_sesion(username_input.text, password_input.text)
+
+        Button:
+            text: "Registrarse"
+            on_press: app.registrar_usuario(username_input.text, password_input.text)
+
+        Label:
+            id: status_label
+            text: ""
+            color: (1, 0, 0, 1)
+
+<MainScreen>:
+    name: "main"
+    BoxLayout:
+        orientation: 'vertical'
+        padding: 20
+        spacing: 10
+
+        BoxLayout:
+            size_hint_y: None
+            height: 40
+            spacing: 10
+
+            TextInput:
+                id: servicio_input
+                hint_text: "Servicio"
+
+            TextInput:
+                id: usuario_servicio_input
+                hint_text: "Usuario"
+
+            TextInput:
+                id: contrasena_input
+                hint_text: "Contraseña"
+                password: True
+
+            Button:
+                text: "+"
+                on_press:
+                    app.agregar_contraseña(servicio_input.text, usuario_servicio_input.text, contrasena_input.text)
+                    servicio_input.text = ''
+                    usuario_servicio_input.text = ''
+                    contrasena_input.text = ''
+
+        ScrollView:
+            GridLayout:
+                id: lista_contrasenas
+                cols: 1
+                size_hint_y: None
+                height: self.minimum_height
